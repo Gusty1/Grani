@@ -1,9 +1,9 @@
 # 手機遙控 RC 車專案計劃
 
-**版本：** 0.5
+**版本：** 0.6
 **最後更新：** 2026-04-06
 **主控晶片：** ESP32
-**手機 APP：** Flutter
+**手機 APP：** Flutter（僅 Android）
 **連接方式：** Wi-Fi（控制）+ 藍芽 A2DP（音樂）
 **底盤方案：** 現成 4WD 越野底盤套件
 
@@ -223,7 +223,46 @@ USB-C 充電口（車身側面）
 
 ---
 
-## 八、重要提醒與建議
+## 八、專案目錄結構
+
+```
+Grani/                           ← 根目錄（單一 Git 倉庫）
+├── firmware/                    ← ESP32 韌體（PlatformIO）
+│   ├── src/
+│   │   └── main.cpp             ← 主程式入口
+│   ├── platformio.ini           ← PlatformIO 專案設定
+│   └── .gitignore               ← 排除 .pio/ build/ 等 PlatformIO 暫存目錄
+├── app/                         ← Flutter 手機 APP（僅支援 Android）
+│   ├── android/                 ← Android 原生專案（flutter create 自動產生）
+│   ├── lib/
+│   │   ├── main.dart            ← APP 進入點
+│   │   ├── screens/             ← 各畫面（連線、主控制、燈光、設定）
+│   │   ├── widgets/             ← 共用元件（搖桿、滑桿、狀態列等）
+│   │   └── services/            ← 服務層（WebSocket 連線、心跳管理）
+│   ├── test/                    ← 單元測試
+│   ├── pubspec.yaml             ← Flutter 套件依賴
+│   └── .gitignore               ← 排除 build/ .dart_tool/ .flutter-plugins 等暫存檔
+│                                   （與根目錄的 .gitignore 不同，這層專門處理 Flutter 產生的檔案）
+├── docs/
+│   └── websocket-protocol.md    ← WebSocket 通訊協定定義（韌體與 APP 共同規格）
+├── plan.md
+├── .gitignore                   ← 根目錄 gitignore（排除 OS/Editor 暫存檔）
+└── README.md
+```
+
+**目錄說明：**
+- **為什麼需要兩層 `.gitignore`？**
+  - 根目錄的 `.gitignore` 只處理通用暫存檔（macOS `.DS_Store`、VS Code `.vscode/` 等）
+  - `app/.gitignore` 處理 Flutter 專屬的暫存檔（`build/`、`.dart_tool/`、`.flutter-plugins` 等），這些檔案只存在於 Flutter 專案目錄內
+  - `firmware/.gitignore` 處理 PlatformIO 專屬的暫存檔（`.pio/`、`build/` 等）
+  - 三層各司其職，不互相重疊
+- **Flutter 專案如何建立：** 在 `app/` 目錄內執行 `flutter create . --platforms=android`，明確指定只建立 Android 平台，不產生 `ios/` 和 `macos/` 等多餘目錄
+- `docs/websocket-protocol.md` 是唯一的通訊規格文件，韌體和 APP 開發時都對照此文件，確保指令格式一致
+- 開發韌體使用 **PlatformIO**（VS Code 擴充套件），比 Arduino IDE 更好管理函式庫版本
+
+---
+
+## 九、重要提醒與建議
 
 ### 安全注意事項
 
@@ -258,7 +297,7 @@ USB-C 充電口（車身側面）
 
 ---
 
-## 九、執行階段
+## 十、執行階段
 
 ### 階段一：採購與備料
 
@@ -303,7 +342,7 @@ USB-C 充電口（車身側面）
 
 ### 階段六：Flutter APP 開發
 
-- 建立 Flutter 專案，配置 Android/iOS 環境
+- 建立 Flutter 專案，**僅配置 Android 環境**（不支援 iOS）
 - 實作 WebSocket 連線管理（含心跳、斷線重連、斷線警告）
 - 開發主控制畫面（搖桿、油門滑桿、1–3 檔位切換）
 - 開發燈光控制畫面（頭尾燈、底部燈條）

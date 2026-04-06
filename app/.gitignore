@@ -1,0 +1,36 @@
+# Flutter/Dart build output
+build/
+.dart_tool/
+
+# Flutter generated files
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+
+# Android build output
+android/.gradle/
+android/local.properties
+android/captures/
+android/key.properties
+**/android/**/GeneratedPluginRegistrant.java
+
+# Dart analysis
+*.dart.js
+*.dart.js.deps
+*.dart.js.map
+*.info.json
+pubspec.lock
+
+# IntelliJ / Android Studio
+*.iml
+.idea/
+.gradle/
+local.properties
+
+# Compiled object files
+*.o
+*.so
+
+# Dependency exports
+.pub-cache/
+.pub/
