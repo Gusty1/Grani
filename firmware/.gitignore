@@ -1,0 +1,10 @@
+# PlatformIO
+.pio/
+.pioenvs/
+.piolibdeps/
+
+# Build output
+build/
+
+# Local config (may contain sensitive Wi-Fi credentials)
+src/secrets.h
