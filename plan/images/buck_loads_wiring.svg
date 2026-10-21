@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="890" viewBox="0 0 680 890" role="img">
+<title>步驟 7：全部改電池供電（降壓 A 接燈條，降壓 B 接 ESP32、藍牙模組、功放）</title>
+<desc>降壓 A 的 OUT 正負直接接燈條的 5V 與 GND，燈條那端並 1000 微法。ESP32 第 31 腳 GPIO19 經 100 歐姆電阻接燈條 DIN。降壓 B 的 OUT 正負接到洞洞板上另做的 5V 與 GND 小匯流排，ESP32 第 19 腳 VIN 接 5V 小匯流排、第 14 腳 GND 接 GND 小匯流排，藍牙模組 BAT 正負與 PAM8403 電源正負也接這兩條。藍牙模組 R、GND、L 接 PAM8403 輸入，PAM8403 輸出各接一顆喇叭。分配板的分壓點接 ESP32 第 5 腳 GPIO34。步驟 6 接的 DRV8833 線不動。</desc>
+<style>
+  text { font-family: 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', sans-serif; }
+  .ts { font-size: 12px; fill: #5F5E5A; }
+  .tx { font-size: 11px; fill: #5F5E5A; }
+  .th { font-size: 14px; font-weight: 500; fill: #2C2C2A; }
+  .c-gray rect, rect.c-gray { fill: #F1EFE8; stroke: #5F5E5A; stroke-width: 0.5; }
+  .c-gray text { fill: #444441; }
+  .c-coral rect { fill: #FAECE7; stroke: #993C1D; stroke-width: 0.5; }
+  .c-coral text { fill: #712B13; }
+  .c-teal rect, .c-teal circle { fill: #E1F5EE; stroke: #0F6E56; stroke-width: 0.5; }
+  .c-teal text { fill: #085041; }
+  .pos { stroke: #E24B4A; }
+  .neg { stroke: #888780; }
+  .sig { stroke: #444441; }
+</style>
+<rect x="0" y="0" width="680" height="890" fill="#FFFFFF"/>
+<text class="th" x="30" y="30">步驟 7：全部改電池供電</text>
+<text class="ts" x="30" y="48">步驟 5 的兩片 MP1584 接上負載；步驟 6 的馬達線不動。焊線前先關 KCD1</text>
+
+<!-- 降壓 A → 燈條 -->
+<g class="c-coral"><rect x="30" y="76" width="100" height="74" rx="4"/><text class="th" x="80" y="108" text-anchor="middle">降壓 A</text><text class="ts" x="80" y="126" text-anchor="middle">MP1584</text></g>
+<text class="tx" x="80" y="166" text-anchor="middle">IN：步驟 5 已接</text>
+<text class="tx" x="136" y="88">OUT+</text>
+<text class="tx" x="136" y="148">OUT−</text>
+<line x1="130" y1="94" x2="464" y2="94" class="pos" stroke-width="1.5"/>
+<line x1="130" y1="132" x2="464" y2="132" class="neg" stroke-width="1.5"/>
+<!-- 燈條端 1000µF -->
+<line x1="430" y1="94" x2="430" y2="107" stroke="#444441" stroke-width="1.5"/>
+<line x1="420" y1="107" x2="440" y2="107" stroke="#444441" stroke-width="2"/>
+<rect x="420" y="112" width="20" height="4" fill="#444441"/>
+<line x1="430" y1="116" x2="430" y2="132" stroke="#444441" stroke-width="1.5"/>
+<text class="tx" x="416" y="106" text-anchor="end">＋</text>
+<text class="tx" x="416" y="126" text-anchor="end">1000µF</text>
+<circle cx="430" cy="94" r="3" fill="#E24B4A"/><circle cx="430" cy="132" r="3" fill="#888780"/>
+<g class="c-teal"><rect x="460" y="76" width="200" height="74" rx="4"/><text class="th" x="580" y="102" text-anchor="middle">燈條（60 顆）</text><text class="ts" x="580" y="120" text-anchor="middle">紅 = 5V、白 = GND、綠 = DIN</text><text class="tx" x="540" y="144" text-anchor="middle">DIN</text></g>
+<g class="c-coral"><rect x="464" y="87" width="26" height="14" rx="7"/><text class="tx" x="477" y="98" text-anchor="middle">5V</text></g>
+<g class="c-gray"><rect x="464" y="125" width="34" height="14" rx="7"/><text class="tx" x="481" y="136" text-anchor="middle">GND</text></g>
+
+<!-- ESP32 -->
+<text class="ts" x="285" y="226" text-anchor="middle">ESP32（晶片朝上、USB-C 朝下）</text>
+<rect x="250" y="238" width="70" height="314" rx="6" class="c-gray"/>
+<text class="th" x="285" y="400" text-anchor="middle">ESP32</text>
+<text class="ts" x="285" y="418" text-anchor="middle">WROOM-32</text>
+<rect x="275" y="552" width="20" height="8" rx="1" fill="#444441"/>
+<text class="tx" x="285" y="576" text-anchor="middle">USB-C</text>
+
+<!-- 第 5 腳 GPIO34 ← 分壓點 -->
+<g class="c-teal"><rect x="160" y="305" width="86" height="18" rx="3"/><text class="ts" x="222" y="318" text-anchor="end">GPIO34</text><text class="ts" x="242" y="318" text-anchor="end">5</text></g>
+<line x1="150" y1="314" x2="160" y2="314" class="sig" stroke-width="1.5"/>
+<g class="c-gray"><rect x="20" y="305" width="130" height="18" rx="9"/><text class="tx" x="85" y="318" text-anchor="middle">← 分壓點（步驟 5 那條）</text></g>
+
+<!-- 步驟 6 已接的腳 -->
+<g opacity="0.6">
+<text class="tx" x="20" y="392">第 1、7–11、15、</text>
+<text class="tx" x="20" y="406">27、28 腳：</text>
+<text class="tx" x="20" y="420">步驟 6 已接</text>
+<text class="tx" x="20" y="434">DRV8833，不動</text>
+</g>
+
+<!-- 第 14 腳 GND、第 19 腳 VIN -->
+<g class="c-gray"><rect x="160" y="449" width="86" height="18" rx="3"/><text class="ts" x="222" y="462" text-anchor="end">GND</text><text class="ts" x="242" y="462" text-anchor="end">14</text></g>
+<g class="c-coral"><rect x="160" y="529" width="86" height="18" rx="3"/><text class="ts" x="222" y="542" text-anchor="end">VIN 5V</text><text class="ts" x="242" y="542" text-anchor="end">19</text></g>
+
+<!-- 第 31 腳 GPIO19 → 100Ω → 燈條 DIN -->
+<g class="c-teal"><rect x="324" y="353" width="82" height="18" rx="3"/><text class="ts" x="328" y="366">31</text><text class="ts" x="350" y="366">GPIO19</text></g>
+<line x1="406" y1="362" x2="418" y2="362" class="sig" stroke-width="1.5"/>
+<g class="c-gray"><rect x="418" y="354" width="40" height="16" rx="3"/><text class="ts" x="438" y="366" text-anchor="middle">100Ω</text></g>
+<polyline points="458,362 540,362 540,150" fill="none" class="sig" stroke-width="1.5"/>
+
+<!-- 藍牙模組 -->
+<g class="c-teal"><rect x="420" y="430" width="100" height="70" rx="4"/><text class="th" x="470" y="446" text-anchor="middle">藍牙模組</text><text class="ts" x="514" y="460" text-anchor="end">R</text><text class="ts" x="514" y="474" text-anchor="end">G</text><text class="ts" x="514" y="488" text-anchor="end">L</text></g>
+<g class="c-coral"><rect x="424" y="454" width="64" height="14" rx="7"/><text class="tx" x="456" y="465" text-anchor="middle">BAT+ → 5V</text></g>
+<g class="c-gray"><rect x="424" y="474" width="70" height="14" rx="7"/><text class="tx" x="459" y="485" text-anchor="middle">BAT− → GND</text></g>
+<line x1="520" y1="456" x2="560" y2="456" class="sig" stroke-width="1.5"/>
+<line x1="520" y1="470" x2="560" y2="470" class="sig" stroke-width="1.5"/>
+<line x1="520" y1="484" x2="560" y2="484" class="sig" stroke-width="1.5"/>
+
+<!-- PAM8403 -->
+<g class="c-teal"><rect x="560" y="430" width="100" height="80" rx="4"/><text class="ts" x="610" y="444" text-anchor="middle">功放 PAM8403</text><text class="ts" x="566" y="460">R</text><text class="ts" x="566" y="474">G</text><text class="ts" x="566" y="488">L</text><text class="tx" x="585" y="506" text-anchor="middle">R− R+</text><text class="tx" x="640" y="506" text-anchor="middle">L+ L−</text></g>
+<g class="c-coral"><rect x="614" y="452" width="26" height="14" rx="7"/><text class="tx" x="627" y="463" text-anchor="middle">5V</text></g>
+<g class="c-gray"><rect x="610" y="472" width="36" height="14" rx="7"/><text class="tx" x="628" y="483" text-anchor="middle">GND</text></g>
+<line x1="579" y1="510" x2="579" y2="541" class="sig" stroke-width="1.5"/>
+<line x1="591" y1="510" x2="591" y2="541" class="sig" stroke-width="1.5"/>
+<line x1="634" y1="510" x2="634" y2="541" class="sig" stroke-width="1.5"/>
+<line x1="646" y1="510" x2="646" y2="541" class="sig" stroke-width="1.5"/>
+<g class="c-teal"><circle cx="585" cy="556" r="15"/><text class="tx" x="585" y="560" text-anchor="middle">喇叭</text></g>
+<g class="c-teal"><circle cx="640" cy="556" r="15"/><text class="tx" x="640" y="560" text-anchor="middle">喇叭</text></g>
+<text class="tx" x="612" y="588" text-anchor="middle">各接自己的 + / −</text>
+<text class="tx" x="612" y="604" text-anchor="middle">負極不可接地</text>
+
+<!-- 降壓 B → 5V / GND 小匯流排 -->
+<g class="c-coral"><rect x="20" y="622" width="90" height="58" rx="4"/><text class="th" x="65" y="648" text-anchor="middle">降壓 B</text><text class="tx" x="65" y="664" text-anchor="middle">MP1584</text></g>
+<text class="tx" x="65" y="696" text-anchor="middle">IN：步驟 5 已接</text>
+<line x1="110" y1="640" x2="650" y2="640" class="pos" stroke-width="3"/>
+<line x1="110" y1="662" x2="650" y2="662" class="neg" stroke-width="3"/>
+<text class="tx" x="650" y="634" text-anchor="end">5V 小匯流排（洞洞板）</text>
+<text class="tx" x="650" y="678" text-anchor="end">GND 小匯流排（洞洞板）</text>
+<!-- VIN → 5V；GND → GND（跨過 5V 那條用跳線弧表示沒接） -->
+<polyline points="160,538 152,538 152,640" fill="none" class="pos" stroke-width="1.5"/>
+<path d="M160,458 H136 V634 A6,6 0 0 1 136,646 V662" fill="none" class="neg" stroke-width="1.5"/>
+<circle cx="152" cy="640" r="3.5" fill="#E24B4A"/>
+<circle cx="136" cy="662" r="3.5" fill="#888780"/>
+
+<!-- 圖例 -->
+<g class="c-coral"><rect x="30" y="712" width="26" height="14" rx="7"/><text class="tx" x="43" y="723" text-anchor="middle">5V</text></g>
+<text class="ts" x="62" y="724">= 接 5V 小匯流排</text>
+<g class="c-gray"><rect x="190" y="712" width="36" height="14" rx="7"/><text class="tx" x="208" y="723" text-anchor="middle">GND</text></g>
+<text class="ts" x="232" y="724">= 接 GND 小匯流排</text>
+<g class="c-gray"><rect x="370" y="711" width="40" height="16" rx="3"/><text class="ts" x="390" y="723" text-anchor="middle">100Ω</text></g>
+<text class="ts" x="416" y="724">= 電阻串在資料線上</text>
+
+<!-- 注意 -->
+<text class="ts" x="30" y="756">・小匯流排做在洞洞板上，跟電池 ＋ 匯流排分開；接錯會把 8.4V 灌進 ESP32</text>
+<text class="ts" x="30" y="776">・燈條只接降壓 A；1000µF 焊在燈條那端（長腳 ＋），耐壓 10V 以上就可以</text>
+<text class="ts" x="30" y="796">・ESP32 第 14 腳在步驟 6 已接分配板 GND，可以留著：兩條都焊第 14 腳，或改接第 32 / 38 腳</text>
+<text class="ts" x="30" y="816">・要燒錄程式時，先關 KCD1 再插 USB（避免 USB 和降壓 B 同時供電給 VIN）</text>
+<text class="ts" x="30" y="836">・喇叭負極不可接地；放音樂還聽得到嗡嗡聲，才在 PAM8403 電源腳並 470µF + 0.1µF</text>
+<text class="ts" x="30" y="856">・電源指示燈（步驟 5）、馬達線（步驟 6）、兩片降壓輸出的 470µF 都不用動</text>
+<text class="ts" x="30" y="876">・圓點 = 焊在一起；線交叉處有小弧（跳過去）= 沒有接在一起</text>
+</svg>

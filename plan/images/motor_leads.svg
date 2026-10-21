@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="360" viewBox="0 0 680 360" role="img">
+<title>步驟 2：馬達電容與引線</title>
+<desc>左邊：每顆 TT 馬達的兩個端子之間焊一顆 0.1 微法陶瓷電容，不分正負；再各焊一條 24AWG 引線，紅線焊在同一側端子、黑線焊另一側，長度約 20 到 25 公分，從下層板底下穿過底板的孔拉到上層。右邊：從上往下看，四顆馬達的位置與編號：FL 左前、FR 右前、RL 左後、RR 右後。</desc>
+<style>
+  text { font-family: 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', sans-serif; }
+  .ts { font-size: 12px; fill: #5F5E5A; }
+  .tx { font-size: 11px; fill: #5F5E5A; }
+  .th { font-size: 14px; font-weight: 500; fill: #2C2C2A; }
+  .motor { fill: #FAEEDA; stroke: #854F0B; stroke-width: 0.5; }
+  .mt { font-size: 12px; fill: #633806; }
+</style>
+<rect x="0" y="0" width="680" height="360" fill="#FFFFFF"/>
+<text class="th" x="30" y="34">步驟 2：馬達電容與引線（4 顆都一樣）</text>
+
+<!-- 單顆馬達 -->
+<rect x="40" y="90" width="160" height="80" rx="8" class="motor"/>
+<text class="mt" x="110" y="128" text-anchor="middle">TT 馬達</text>
+<text class="tx" x="110" y="146" text-anchor="middle">（端子朝右）</text>
+<circle cx="70" cy="130" r="9" fill="#FFFFFF" stroke="#854F0B" stroke-width="0.5"/>
+<text class="tx" x="70" y="186" text-anchor="middle">輪軸</text>
+<rect x="200" y="104" width="14" height="12" rx="2" fill="#B4B2A9"/>
+<rect x="200" y="144" width="14" height="12" rx="2" fill="#B4B2A9"/>
+<text class="tx" x="207" y="98" text-anchor="middle">端子 A</text>
+<text class="tx" x="207" y="172" text-anchor="middle">端子 B</text>
+<!-- 0.1µF 跨在兩端子 -->
+<polyline points="214,110 240,110 240,124" fill="none" stroke="#444441" stroke-width="1.5"/>
+<line x1="232" y1="124" x2="248" y2="124" stroke="#444441" stroke-width="2"/>
+<line x1="232" y1="130" x2="248" y2="130" stroke="#444441" stroke-width="2"/>
+<polyline points="240,130 240,150 214,150" fill="none" stroke="#444441" stroke-width="1.5"/>
+<text class="ts" x="254" y="131">0.1µF（104）</text>
+<!-- 引線 -->
+<line x1="240" y1="110" x2="380" y2="110" stroke="#E24B4A" stroke-width="2"/>
+<line x1="240" y1="150" x2="380" y2="150" stroke="#444441" stroke-width="2"/>
+<circle cx="240" cy="110" r="3" fill="#E24B4A"/>
+<circle cx="240" cy="150" r="3" fill="#444441"/>
+<text class="ts" x="386" y="114">紅線</text>
+<text class="ts" x="386" y="154">黑線</text>
+<text class="ts" x="310" y="178" text-anchor="middle">24AWG，約 20–25cm</text>
+<text class="ts" x="310" y="194" text-anchor="middle">拉到上層 DRV8833</text>
+
+<text class="ts" x="40" y="236">・電容兩腳直接焊在兩個端子上，不分正負</text>
+<text class="ts" x="40" y="256">・四顆都把<tspan fill="#A32D2D">紅線焊在同一側</tspan>的端子（例如都焊端子 A）</text>
+<text class="ts" x="40" y="276">・轉的方向反了不用重焊，用韌體 INVERT 修正</text>
+<text class="ts" x="40" y="296">・焊完每條線貼紙膠帶標上 FL / FR / RL / RR</text>
+<text class="ts" x="40" y="316">・端子很薄，烙鐵碰 2–3 秒就好，太久會燙壞馬達塑膠殼</text>
+<text class="ts" x="40" y="336">・馬達掛在下層板底下，引線從底板的孔往上穿到上層</text>
+
+<!-- 四顆馬達位置 -->
+<text class="th" x="470" y="70">四顆馬達的位置（俯視）</text>
+<text class="ts" x="535" y="92" text-anchor="middle">▲ 車頭</text>
+<rect x="470" y="100" width="130" height="220" rx="6" fill="none" stroke="#888780" stroke-width="0.8" stroke-dasharray="4 3"/>
+<rect x="452" y="110" width="14" height="46" rx="3" fill="#444441"/>
+<rect x="604" y="110" width="14" height="46" rx="3" fill="#444441"/>
+<rect x="452" y="264" width="14" height="46" rx="3" fill="#444441"/>
+<rect x="604" y="264" width="14" height="46" rx="3" fill="#444441"/>
+<rect x="476" y="116" width="50" height="34" rx="4" class="motor"/><text class="mt" x="501" y="130" text-anchor="middle">FL</text><text class="tx" x="501" y="144" text-anchor="middle">左前</text>
+<rect x="544" y="116" width="50" height="34" rx="4" class="motor"/><text class="mt" x="569" y="130" text-anchor="middle">FR</text><text class="tx" x="569" y="144" text-anchor="middle">右前</text>
+<rect x="476" y="270" width="50" height="34" rx="4" class="motor"/><text class="mt" x="501" y="284" text-anchor="middle">RL</text><text class="tx" x="501" y="298" text-anchor="middle">左後</text>
+<rect x="544" y="270" width="50" height="34" rx="4" class="motor"/><text class="mt" x="569" y="284" text-anchor="middle">RR</text><text class="tx" x="569" y="298" text-anchor="middle">右後</text>
+<text class="tx" x="535" y="205" text-anchor="middle">馬達在</text>
+<text class="tx" x="535" y="220" text-anchor="middle">下層板底下</text>
+<text class="ts" x="535" y="342" text-anchor="middle">黑色長條 = 輪子</text>
+</svg>

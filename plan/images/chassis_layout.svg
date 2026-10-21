@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="556" viewBox="0 0 680 556" role="img">
+<title>Grani 雙層壓克力底盤零件配置圖</title>
+<desc>側視圖與兩張俯視圖。四顆馬達掛在下層板底下，下層板離地約 4 公分；中間層整層放保護板、兩個電池盒、充電板（USB-C 朝外），電池盒用束帶固定；上層左半是電源與馬達區，右半是 ESP32 與音頻區；底部燈條貼在下層板底面。左側為車頭。</desc>
+<style>
+  text { font-family: 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', sans-serif; }
+  .ts { font-size: 12px; fill: #5F5E5A; }
+  .th { font-size: 14px; font-weight: 500; fill: #2C2C2A; }
+  .leader { stroke: #888780; stroke-width: 0.5; stroke-dasharray: 3 3; fill: none; }
+  .c-gray, .c-gray rect, .c-gray circle { fill: #F1EFE8; stroke: #5F5E5A; stroke-width: 0.5; }
+  .c-gray text { fill: #444441; }
+  .c-coral, .c-coral rect, .c-coral circle { fill: #FAECE7; stroke: #993C1D; stroke-width: 0.5; }
+  .c-coral text { fill: #712B13; }
+  .c-teal, .c-teal rect, .c-teal circle { fill: #E1F5EE; stroke: #0F6E56; stroke-width: 0.5; }
+  .c-teal text { fill: #085041; }
+</style>
+<rect x="0" y="0" width="680" height="556" fill="#FFFFFF"/>
+<text class="ts" x="40" y="48">側視圖（左側為車頭）</text>
+<circle cx="113" cy="187" r="39" fill="none" stroke="#888780" stroke-width="8"/>
+<circle cx="347" cy="187" r="39" fill="none" stroke="#888780" stroke-width="8"/>
+<line x1="40" y1="230" x2="420" y2="230" stroke="#888780" stroke-width="1"/>
+<rect x="66" y="128" width="3" height="40" fill="#BA7517"/>
+<rect x="391" y="128" width="3" height="40" fill="#BA7517"/>
+<rect x="60" y="124" width="340" height="4" class="c-gray"/>
+<rect x="60" y="168" width="340" height="4" class="c-gray"/>
+<line x1="70" y1="176" x2="390" y2="176" stroke="#1D9E75" stroke-width="3" stroke-dasharray="4 3"/>
+<g class="c-gray"><rect x="89" y="172" width="49" height="30" rx="3"/><text class="ts" x="113.5" y="191" text-anchor="middle">馬達</text></g>
+<g class="c-gray"><rect x="323" y="172" width="49" height="30" rx="3"/><text class="ts" x="347.5" y="191" text-anchor="middle">馬達</text></g>
+<g class="c-coral"><rect x="150" y="139" width="160" height="28" rx="3"/><text class="ts" x="230" y="158" text-anchor="middle">電池盒・保護板・充電板</text></g>
+<rect x="152" y="135" width="5" height="36" fill="#444441"/>
+<rect x="303" y="135" width="5" height="36" fill="#444441"/>
+<g class="c-coral"><rect x="64" y="102" width="162" height="22" rx="3"/><text class="th" x="145" y="117" text-anchor="middle">電源・馬達區</text></g>
+<g class="c-teal"><rect x="236" y="96" width="160" height="28" rx="3"/><text class="th" x="316" y="115" text-anchor="middle">ESP32・音頻區</text></g>
+<line x1="398" y1="112" x2="425" y2="112" class="leader"/>
+<text class="th" x="430" y="108">上層板</text>
+<text class="ts" x="430" y="124">全部電子零件</text>
+<line x1="398" y1="146" x2="425" y2="146" class="leader"/>
+<text class="th" x="430" y="146">中間層（約 3cm）</text>
+<text class="ts" x="430" y="162">整層放電池盒、保護板、充電板</text>
+<line x1="395" y1="190" x2="425" y2="190" class="leader"/>
+<text class="th" x="430" y="190">下層板底下</text>
+<text class="ts" x="430" y="206">馬達 × 4、底部燈條</text>
+<text class="ts" x="430" y="224">下層板離地約 4cm，</text>
+<text class="ts" x="430" y="240">馬達最低處約 2.3cm</text>
+<rect x="39" y="262" width="71" height="26" rx="6" class="c-gray"/>
+<rect x="230" y="262" width="71" height="26" rx="6" class="c-gray"/>
+<rect x="39" y="456" width="71" height="26" rx="6" class="c-gray"/>
+<rect x="230" y="456" width="71" height="26" rx="6" class="c-gray"/>
+<rect x="30" y="290" width="280" height="164" rx="30" fill="none" stroke="#888780" stroke-width="1"/>
+<rect x="62" y="294" width="24" height="76" rx="3" fill="none" stroke="#888780" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="62" y="374" width="24" height="76" rx="3" fill="none" stroke="#888780" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="254" y="294" width="24" height="76" rx="3" fill="none" stroke="#888780" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="254" y="374" width="24" height="76" rx="3" fill="none" stroke="#888780" stroke-width="0.8" stroke-dasharray="3 3"/>
+<g class="c-coral"><rect x="137" y="294" width="65" height="22" rx="3"/><text class="ts" x="169.5" y="309" text-anchor="middle">保護板</text></g>
+<g class="c-coral"><rect x="126" y="319" width="87" height="85" rx="3"/><text class="ts" x="169.5" y="356" text-anchor="middle">電池盒</text><text class="ts" x="169.5" y="374" text-anchor="middle">× 2</text></g>
+<rect x="133" y="318" width="5" height="87" fill="#444441"/>
+<rect x="201" y="318" width="5" height="87" fill="#444441"/>
+<g class="c-coral"><rect x="148" y="407" width="44" height="45" rx="3"/><text class="ts" x="170" y="434" text-anchor="middle">充電板</text></g>
+<rect x="162" y="450" width="16" height="6" rx="1" fill="#444441"/>
+<text class="ts" x="170" y="472" text-anchor="middle">USB-C 朝外</text>
+<text class="ts" x="170" y="498" text-anchor="middle">虛線 = 馬達（在下層板底下，不佔中間層）</text>
+<text class="ts" x="170" y="514" text-anchor="middle">中間層俯視：保護板｜電池盒｜充電板</text>
+<rect x="379" y="262" width="71" height="26" rx="6" class="c-gray"/>
+<rect x="570" y="262" width="71" height="26" rx="6" class="c-gray"/>
+<rect x="379" y="456" width="71" height="26" rx="6" class="c-gray"/>
+<rect x="570" y="456" width="71" height="26" rx="6" class="c-gray"/>
+<rect x="370" y="290" width="280" height="164" rx="30" fill="none" stroke="#888780" stroke-width="1"/>
+<g class="c-coral"><rect x="385" y="300" width="55" height="22" rx="3"/><text class="ts" x="412.5" y="315" text-anchor="middle">開關</text></g>
+<g class="c-coral"><rect x="445" y="300" width="55" height="22" rx="3"/><text class="ts" x="472.5" y="315" text-anchor="middle">保險絲</text></g>
+<g class="c-coral"><rect x="385" y="328" width="55" height="22" rx="3"/><text class="ts" x="412.5" y="343" text-anchor="middle">降壓 A</text></g>
+<g class="c-coral"><rect x="445" y="328" width="55" height="22" rx="3"/><text class="ts" x="472.5" y="343" text-anchor="middle">降壓 B</text></g>
+<g class="c-coral"><rect x="385" y="356" width="55" height="22" rx="3"/><text class="ts" x="412.5" y="371" text-anchor="middle">驅動板</text></g>
+<g class="c-coral"><rect x="445" y="356" width="55" height="22" rx="3"/><text class="ts" x="472.5" y="371" text-anchor="middle">驅動板</text></g>
+<line x1="510" y1="296" x2="510" y2="448" stroke="#888780" stroke-width="1" stroke-dasharray="4 4"/>
+<g class="c-teal"><rect x="522" y="300" width="55" height="76" rx="3"/><text class="ts" x="549.5" y="342" text-anchor="middle">ESP32</text></g>
+<g class="c-teal"><rect x="522" y="384" width="55" height="22" rx="3"/><text class="ts" x="549.5" y="399" text-anchor="middle">藍牙</text></g>
+<g class="c-teal"><rect x="522" y="414" width="55" height="22" rx="3"/><text class="ts" x="549.5" y="429" text-anchor="middle">功放</text></g>
+<g class="c-teal"><circle cx="610" cy="330" r="22"/><text class="ts" x="610" y="334" text-anchor="middle">喇叭</text></g>
+<g class="c-teal"><circle cx="610" cy="410" r="22"/><text class="ts" x="610" y="414" text-anchor="middle">喇叭</text></g>
+<text class="ts" x="510" y="514" text-anchor="middle">上層俯視：左電源・馬達區、右 ESP32・音頻區</text>
+<rect x="40" y="528" width="12" height="12" rx="2" class="c-coral"/>
+<text class="ts" x="58" y="538">電源・馬達驅動</text>
+<rect x="190" y="528" width="12" height="12" rx="2" class="c-teal"/>
+<text class="ts" x="208" y="538">控制・音頻・燈</text>
+<rect x="340" y="528" width="12" height="12" rx="2" class="c-gray"/>
+<text class="ts" x="358" y="538">底盤・輪子・馬達</text>
+<rect x="490" y="528" width="12" height="12" rx="2" fill="#444441"/>
+<text class="ts" x="508" y="538">束帶</text>
+</svg>

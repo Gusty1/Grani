@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="560" viewBox="0 0 680 560" role="img">
+<title>中間層電池組接線圖（兩個雙槽電池盒並聯 = 2S2P）</title>
+<desc>中間層放保護板、兩個雙槽 18650 電池盒（各 2 顆串聯）、MRB045 充電板。兩個電池盒的紅線並在一起接保護板 8.4V，黑線並在一起接 0V，兩盒自己焊的中點線接在一起再接 4.2V。保護板正極接充電板 BAT，並用兩條並聯的 24AWG 主電源線往上層接保險絲；保護板負極接充電板 GND，並用兩條並聯的 24AWG 線往上層接分配板 GND 匯流排。充電板 USB-C 朝車身側邊，VIN 與 GND 不接。馬達都裝在下層板底下，中間層整層可用。</desc>
+<style>
+  text { font-family: 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', sans-serif; }
+  .ts { font-size: 12px; fill: #5F5E5A; }
+  .tx { font-size: 11px; fill: #5F5E5A; }
+  .th { font-size: 14px; font-weight: 500; fill: #2C2C2A; }
+  .c-coral rect { fill: #FAECE7; stroke: #993C1D; stroke-width: 0.5; }
+  .c-coral text { fill: #712B13; }
+  .c-gray rect { fill: #F1EFE8; stroke: #5F5E5A; stroke-width: 0.5; }
+  .c-gray text { fill: #444441; }
+  .cell { fill: #FFFFFF; stroke: #993C1D; stroke-width: 0.5; }
+</style>
+<rect x="0" y="0" width="680" height="560" fill="#FFFFFF"/>
+<text class="th" x="30" y="34">中間層電池組接線（兩個雙槽電池盒並聯 = 2S2P）</text>
+<text class="ts" x="30" y="52">接線示意，位置不按比例；上方為車頭。實際擺放先量實物再決定（見實作步驟）</text>
+<rect x="30" y="66" width="620" height="434" rx="8" fill="none" stroke="#888780" stroke-width="0.5" stroke-dasharray="4 4"/>
+<rect x="40" y="76" width="600" height="30" rx="4" fill="#F1EFE8" stroke="#888780" stroke-width="0.5" stroke-dasharray="4 3"/>
+<text class="ts" x="340" y="96" text-anchor="middle">▲ 車頭（馬達都在下層板底下，中間層整層可用）</text>
+<rect x="40" y="460" width="600" height="30" rx="4" fill="#F1EFE8" stroke="#888780" stroke-width="0.5" stroke-dasharray="4 3"/>
+<text class="ts" x="340" y="480" text-anchor="middle">▼ 車尾</text>
+
+<!-- 保護板 ⊕ → 充電板 BAT -->
+<polyline points="92,205 92,172 478,172 478,245 495,245" fill="none" stroke="#E24B4A" stroke-width="2"/>
+<text class="ts" x="300" y="164" text-anchor="middle">保護板 ⊕ → 充電板 BAT（24AWG 單條）</text>
+<!-- 保護板 ⊖ → 充電板 GND -->
+<polyline points="92,365 92,400 478,400 478,305 495,305" fill="none" stroke="#888780" stroke-width="2"/>
+<text class="ts" x="300" y="418" text-anchor="middle">保護板 ⊖ → 充電板 GND（24AWG 單條）</text>
+<!-- 主電源線往上層 -->
+<line x1="80" y1="205" x2="80" y2="146" stroke="#E24B4A" stroke-width="3.5"/>
+<line x1="80" y1="365" x2="80" y2="430" stroke="#888780" stroke-width="3.5"/>
+<g class="c-coral"><rect x="40" y="128" width="150" height="18" rx="9"/><text class="ts" x="115" y="141" text-anchor="middle">⊕ 往上層 → 保險絲</text></g>
+<g class="c-gray"><rect x="40" y="430" width="170" height="18" rx="9"/><text class="ts" x="125" y="443" text-anchor="middle">⊖ 往上層 → 分配板 GND</text></g>
+
+<!-- 兩盒紅線 → 8.4V -->
+<polyline points="160,240 178,240 178,190 380,190" fill="none" stroke="#E24B4A" stroke-width="2"/>
+<line x1="240" y1="190" x2="240" y2="205" stroke="#E24B4A" stroke-width="2"/>
+<line x1="380" y1="190" x2="380" y2="205" stroke="#E24B4A" stroke-width="2"/>
+<!-- 兩盒黑線 → 0V -->
+<polyline points="160,332 178,332 178,382 380,382" fill="none" stroke="#888780" stroke-width="2"/>
+<line x1="240" y1="382" x2="240" y2="365" stroke="#888780" stroke-width="2"/>
+<line x1="380" y1="382" x2="380" y2="365" stroke="#888780" stroke-width="2"/>
+
+<!-- 保護板 -->
+<g class="c-coral"><rect x="40" y="205" width="120" height="160" rx="4"/><text class="th" x="76" y="276" text-anchor="middle">保護板</text><text class="tx" x="76" y="293" text-anchor="middle">2S 20A</text><text class="tx" x="76" y="307" text-anchor="middle">均衡</text><text class="ts" x="153" y="244" text-anchor="end">8.4V</text><text class="ts" x="153" y="290" text-anchor="end">4.2V</text><text class="ts" x="153" y="336" text-anchor="end">0V</text><text class="ts" x="86" y="225" text-anchor="middle">⊕</text><text class="ts" x="86" y="356" text-anchor="middle">⊖</text></g>
+<rect x="72" y="201" width="28" height="8" rx="1" fill="#E24B4A"/>
+<rect x="72" y="361" width="28" height="8" rx="1" fill="#888780"/>
+
+<!-- 電池盒 A -->
+<g class="c-coral"><rect x="200" y="205" width="80" height="160" rx="4"/><text class="ts" x="240" y="221" text-anchor="middle">電池盒 A</text><text class="tx" x="240" y="358" text-anchor="middle">2 顆串聯</text></g>
+<rect x="212" y="230" width="56" height="48" rx="6" class="cell"/><text class="tx" x="240" y="258" text-anchor="middle">18650</text>
+<rect x="212" y="294" width="56" height="48" rx="6" class="cell"/><text class="tx" x="240" y="322" text-anchor="middle">18650</text>
+<!-- 電池盒 B -->
+<g class="c-coral"><rect x="340" y="205" width="80" height="160" rx="4"/><text class="ts" x="380" y="221" text-anchor="middle">電池盒 B</text><text class="tx" x="380" y="358" text-anchor="middle">2 顆串聯</text></g>
+<rect x="352" y="230" width="56" height="48" rx="6" class="cell"/><text class="tx" x="380" y="258" text-anchor="middle">18650</text>
+<rect x="352" y="294" width="56" height="48" rx="6" class="cell"/><text class="tx" x="380" y="322" text-anchor="middle">18650</text>
+
+<!-- 兩盒中點 → 4.2V -->
+<line x1="160" y1="286" x2="380" y2="286" stroke="#BA7517" stroke-width="2"/>
+<text class="tx" x="310" y="280" text-anchor="middle">中點</text>
+
+<!-- 充電板 -->
+<g class="c-coral"><rect x="495" y="215" width="135" height="120" rx="4"/><text class="th" x="562" y="262" text-anchor="middle">充電板</text><text class="tx" x="562" y="279" text-anchor="middle">MRB045</text><text class="ts" x="503" y="249">BAT</text><text class="ts" x="503" y="309">GND</text><text class="tx" x="562" y="296" text-anchor="middle">CR / OK 燈</text><text class="tx" x="622" y="327" text-anchor="end">VIN/GND 不接</text></g>
+<rect x="628" y="258" width="16" height="28" rx="2" fill="#444441"/>
+<text class="tx" x="562" y="352" text-anchor="middle">USB-C 朝車身側邊</text>
+
+<!-- 焊點 -->
+<circle cx="86" cy="205" r="3.5" fill="#E24B4A"/>
+<circle cx="86" cy="365" r="3.5" fill="#888780"/>
+<circle cx="240" cy="190" r="3.5" fill="#E24B4A"/>
+<circle cx="240" cy="382" r="3.5" fill="#888780"/>
+<circle cx="240" cy="286" r="4" fill="#BA7517"/>
+<circle cx="380" cy="286" r="4" fill="#BA7517"/>
+
+<!-- 圖例 -->
+<line x1="30" y1="520" x2="60" y2="520" stroke="#E24B4A" stroke-width="2"/>
+<text class="ts" x="66" y="524">正極（紅線）</text>
+<line x1="150" y1="520" x2="180" y2="520" stroke="#888780" stroke-width="2"/>
+<text class="ts" x="186" y="524">GND（黑線）</text>
+<line x1="270" y1="520" x2="300" y2="520" stroke="#BA7517" stroke-width="2"/>
+<text class="ts" x="306" y="524">中點線（自己焊）</text>
+<line x1="420" y1="520" x2="450" y2="520" stroke="#E24B4A" stroke-width="3.5"/>
+<text class="ts" x="456" y="524">主電源線 24AWG × 2 並聯</text>
+<circle cx="40" cy="544" r="3.5" fill="#888780"/>
+<text class="ts" x="52" y="548">圓點 = 焊在一起。每盒的紅黑線在同一端，中點是另一端背面相連的兩片金屬片</text>
+</svg>

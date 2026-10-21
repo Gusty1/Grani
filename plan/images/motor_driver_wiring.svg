@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="770" viewBox="0 0 680 770" role="img">
+<title>步驟 6：DRV8833 × 2 接馬達與 ESP32</title>
+<desc>ESP32 第 9、10、11、15 腳（GPIO25、26、27、13）接 DRV8833 一號的 IN1 到 IN4，一號的 OUT1、OUT2 接左前馬達，OUT3、OUT4 接右前馬達。ESP32 第 7、8、27、28 腳（GPIO32、33、16、17）接 DRV8833 二號的 IN1 到 IN4，二號的 OUT1、OUT2 接左後馬達，OUT3、OUT4 接右後馬達。兩片的 VCC 接分配板正極、GND 接分配板 GND、EEP 接 ESP32 第 1 腳 3.3V，ULT 不接。ESP32 第 14 腳 GND 接分配板 GND 共地。</desc>
+<style>
+  text { font-family: 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', sans-serif; }
+  .ts { font-size: 12px; fill: #5F5E5A; }
+  .tx { font-size: 11px; fill: #5F5E5A; }
+  .th { font-size: 14px; font-weight: 500; fill: #2C2C2A; }
+  .c-gray rect, rect.c-gray { fill: #F1EFE8; stroke: #5F5E5A; stroke-width: 0.5; }
+  .c-gray text { fill: #444441; }
+  .c-coral rect { fill: #FAECE7; stroke: #993C1D; stroke-width: 0.5; }
+  .c-coral text { fill: #712B13; }
+  .c-teal rect { fill: #E1F5EE; stroke: #0F6E56; stroke-width: 0.5; }
+  .c-teal text { fill: #085041; }
+  .drv { fill: #EEEDFE; stroke: #534AB7; stroke-width: 0.5; }
+  .dt { font-size: 12px; fill: #3C3489; }
+  .motor { fill: #FAEEDA; stroke: #854F0B; stroke-width: 0.5; }
+  .mt { font-size: 12px; fill: #633806; }
+  .sig { stroke: #185FA5; stroke-width: 1.5; }
+</style>
+<rect x="0" y="0" width="680" height="770" fill="#FFFFFF"/>
+<text class="th" x="30" y="30">步驟 6：DRV8833 × 2 接馬達與 ESP32</text>
+<text class="ts" x="30" y="48">ESP32 用實體腳位編號（USB 朝下，左排 1–19、右排 38–20）；DRV8833 腳位名稱以實物印字為準</text>
+
+<!-- ESP32 -->
+<rect x="30" y="66" width="150" height="548" rx="6" class="c-gray"/>
+<text class="th" x="105" y="86" text-anchor="middle">ESP32</text>
+<text class="ts" x="172" y="108" text-anchor="end">第 1 腳 3.3V</text>
+<text class="ts" x="172" y="144" text-anchor="end">第 9 腳 GPIO25</text>
+<text class="ts" x="172" y="170" text-anchor="end">第 10 腳 GPIO26</text>
+<text class="ts" x="172" y="206" text-anchor="end">第 11 腳 GPIO27</text>
+<text class="ts" x="172" y="232" text-anchor="end">第 15 腳 GPIO13</text>
+<text class="ts" x="172" y="384" text-anchor="end">第 7 腳 GPIO32</text>
+<text class="ts" x="172" y="410" text-anchor="end">第 8 腳 GPIO33</text>
+<text class="ts" x="172" y="446" text-anchor="end">第 27 腳 GPIO16</text>
+<text class="ts" x="172" y="472" text-anchor="end">第 28 腳 GPIO17</text>
+<text class="ts" x="172" y="600" text-anchor="end">第 14 腳 GND</text>
+<text class="tx" x="105" y="300" text-anchor="middle">這步 ESP32 可以</text>
+<text class="tx" x="105" y="316" text-anchor="middle">先插 USB 供電</text>
+<g class="c-teal"><rect x="186" y="95" width="72" height="18" rx="9"/><text class="tx" x="222" y="108" text-anchor="middle">→ 兩片 EEP</text></g>
+<g class="c-gray"><rect x="186" y="587" width="170" height="18" rx="9"/><text class="tx" x="271" y="600" text-anchor="middle">→ 分配板 GND（一定要共地）</text></g>
+
+<!-- 訊號線 ESP32 → DRV8833 -->
+<line x1="180" y1="140" x2="250" y2="140" class="sig"/>
+<line x1="180" y1="166" x2="250" y2="166" class="sig"/>
+<line x1="180" y1="202" x2="250" y2="202" class="sig"/>
+<line x1="180" y1="228" x2="250" y2="228" class="sig"/>
+<line x1="180" y1="380" x2="250" y2="380" class="sig"/>
+<line x1="180" y1="406" x2="250" y2="406" class="sig"/>
+<line x1="180" y1="442" x2="250" y2="442" class="sig"/>
+<line x1="180" y1="468" x2="250" y2="468" class="sig"/>
+
+<!-- DRV8833 #1 -->
+<text class="th" x="335" y="112" text-anchor="middle">DRV8833 #1（前輪）</text>
+<rect x="250" y="120" width="170" height="206" rx="6" class="drv"/>
+<text class="dt" x="258" y="144">IN1</text><text class="dt" x="258" y="170">IN2</text><text class="dt" x="258" y="206">IN3</text><text class="dt" x="258" y="232">IN4</text>
+<text class="dt" x="412" y="144" text-anchor="end">OUT1</text><text class="dt" x="412" y="170" text-anchor="end">OUT2</text><text class="dt" x="412" y="206" text-anchor="end">OUT3</text><text class="dt" x="412" y="232" text-anchor="end">OUT4</text>
+<g class="c-coral"><rect x="258" y="246" width="154" height="16" rx="8"/><text class="tx" x="335" y="258" text-anchor="middle">VCC → 分配板 ＋</text></g>
+<g class="c-gray"><rect x="258" y="268" width="154" height="16" rx="8"/><text class="tx" x="335" y="280" text-anchor="middle">GND → 分配板 GND</text></g>
+<g class="c-teal"><rect x="258" y="290" width="154" height="16" rx="8"/><text class="tx" x="335" y="302" text-anchor="middle">EEP → ESP32 3.3V</text></g>
+<text class="tx" x="335" y="320" text-anchor="middle">ULT 不接</text>
+
+<!-- DRV8833 #2 -->
+<text class="th" x="335" y="352" text-anchor="middle">DRV8833 #2（後輪）</text>
+<rect x="250" y="360" width="170" height="206" rx="6" class="drv"/>
+<text class="dt" x="258" y="384">IN1</text><text class="dt" x="258" y="410">IN2</text><text class="dt" x="258" y="446">IN3</text><text class="dt" x="258" y="472">IN4</text>
+<text class="dt" x="412" y="384" text-anchor="end">OUT1</text><text class="dt" x="412" y="410" text-anchor="end">OUT2</text><text class="dt" x="412" y="446" text-anchor="end">OUT3</text><text class="dt" x="412" y="472" text-anchor="end">OUT4</text>
+<g class="c-coral"><rect x="258" y="486" width="154" height="16" rx="8"/><text class="tx" x="335" y="498" text-anchor="middle">VCC → 分配板 ＋</text></g>
+<g class="c-gray"><rect x="258" y="508" width="154" height="16" rx="8"/><text class="tx" x="335" y="520" text-anchor="middle">GND → 分配板 GND</text></g>
+<g class="c-teal"><rect x="258" y="530" width="154" height="16" rx="8"/><text class="tx" x="335" y="542" text-anchor="middle">EEP → ESP32 3.3V</text></g>
+<text class="tx" x="335" y="560" text-anchor="middle">ULT 不接</text>
+
+<!-- 馬達線 OUT → 馬達 -->
+<line x1="420" y1="140" x2="514" y2="140" stroke="#E24B4A" stroke-width="2"/>
+<line x1="420" y1="166" x2="514" y2="166" stroke="#444441" stroke-width="2"/>
+<line x1="420" y1="202" x2="514" y2="202" stroke="#E24B4A" stroke-width="2"/>
+<line x1="420" y1="228" x2="514" y2="228" stroke="#444441" stroke-width="2"/>
+<line x1="420" y1="380" x2="514" y2="380" stroke="#E24B4A" stroke-width="2"/>
+<line x1="420" y1="406" x2="514" y2="406" stroke="#444441" stroke-width="2"/>
+<line x1="420" y1="442" x2="514" y2="442" stroke="#E24B4A" stroke-width="2"/>
+<line x1="420" y1="468" x2="514" y2="468" stroke="#444441" stroke-width="2"/>
+
+<!-- 馬達 -->
+<rect x="520" y="128" width="130" height="50" rx="6" class="motor"/><text class="mt" x="590" y="150" text-anchor="middle">FL 左前</text><text class="tx" x="590" y="168" text-anchor="middle">端子並 0.1µF</text>
+<rect x="520" y="190" width="130" height="50" rx="6" class="motor"/><text class="mt" x="590" y="212" text-anchor="middle">FR 右前</text><text class="tx" x="590" y="230" text-anchor="middle">端子並 0.1µF</text>
+<rect x="520" y="368" width="130" height="50" rx="6" class="motor"/><text class="mt" x="590" y="390" text-anchor="middle">RL 左後</text><text class="tx" x="590" y="408" text-anchor="middle">端子並 0.1µF</text>
+<rect x="520" y="430" width="130" height="50" rx="6" class="motor"/><text class="mt" x="590" y="452" text-anchor="middle">RR 右後</text><text class="tx" x="590" y="470" text-anchor="middle">端子並 0.1µF</text>
+<rect x="514" y="136" width="6" height="8" fill="#B4B2A9"/><rect x="514" y="162" width="6" height="8" fill="#B4B2A9"/>
+<rect x="514" y="198" width="6" height="8" fill="#B4B2A9"/><rect x="514" y="224" width="6" height="8" fill="#B4B2A9"/>
+<rect x="514" y="376" width="6" height="8" fill="#B4B2A9"/><rect x="514" y="402" width="6" height="8" fill="#B4B2A9"/>
+<rect x="514" y="438" width="6" height="8" fill="#B4B2A9"/><rect x="514" y="464" width="6" height="8" fill="#B4B2A9"/>
+<text class="tx" x="467" y="134" text-anchor="middle">紅線</text>
+<text class="tx" x="467" y="160" text-anchor="middle">黑線</text>
+
+<!-- 注意事項 -->
+<text class="ts" x="30" y="642">・OUT、VCC、GND 電流大：直接焊 24AWG 線；IN、EEP 是訊號線，用杜邦線也可以</text>
+<text class="ts" x="30" y="662">・分配板上 DRV8833 的 VCC 支路並一顆 470µF：長腳（＋）接 VCC，短腳（−，外皮有白色條紋那側）接 GND</text>
+<text class="ts" x="30" y="682">・分配板 ＋ 是 KCD1 之後的電池電壓（7–8.4V），不是 5V；EEP 沒接 3.3V 馬達不會轉</text>
+<text class="ts" x="30" y="702">・測試時車子架高、輪子懸空，一次只接一顆、PWM 從低開始</text>
+
+<!-- 圖例 -->
+<line x1="30" y1="736" x2="60" y2="736" class="sig"/>
+<text class="ts" x="66" y="740">訊號線</text>
+<line x1="120" y1="736" x2="150" y2="736" stroke="#E24B4A" stroke-width="2"/>
+<text class="ts" x="156" y="740">馬達紅線</text>
+<line x1="222" y1="736" x2="252" y2="736" stroke="#444441" stroke-width="2"/>
+<text class="ts" x="258" y="740">馬達黑線</text>
+<g class="c-coral"><rect x="326" y="728" width="26" height="14" rx="7"/></g><text class="ts" x="358" y="740">電池＋</text>
+<g class="c-gray"><rect x="410" y="728" width="26" height="14" rx="7"/></g><text class="ts" x="442" y="740">GND</text>
+<g class="c-teal"><rect x="486" y="728" width="26" height="14" rx="7"/></g><text class="ts" x="518" y="740">3.3V</text>
+<text class="tx" x="30" y="760">膠囊標籤 = 用線接到標示的地方（分配板或 ESP32），圖上不畫出那條線</text>
+</svg>

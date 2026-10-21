@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="500" viewBox="0 0 680 500" role="img">
+<title>Grani 階段二電源接線圖</title>
+<desc>中間層：兩個雙槽電池盒的正極、中點、負極各自並在一起，接到保護板的 8.4V、4.2V、0V；保護板的正負輸出接到充電板 BAT 與 GND。上層：保護板正極經 5A 保險絲到 KCD1 開關的進腳，開關中間腳接到洞洞板分配板的正極匯流排，開關第 3 腳空著（沒有燈，不可接 GND）；保護板負極接分配板的 GND 匯流排。分配板分出降壓 A、降壓 B、分壓電路，驅動板在階段三再接。</desc>
+<style>
+  text { font-family: 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', sans-serif; }
+  .ts { font-size: 12px; fill: #5F5E5A; }
+  .th { font-size: 14px; font-weight: 500; fill: #2C2C2A; }
+  .c-coral rect { fill: #FAECE7; stroke: #993C1D; stroke-width: 0.5; }
+  .c-coral text { fill: #712B13; }
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#888780" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="0" y="0" width="680" height="500" fill="#FFFFFF"/>
+<rect x="30" y="50" width="260" height="390" rx="8" fill="none" stroke="#888780" stroke-width="0.5" stroke-dasharray="4 4"/>
+<rect x="300" y="50" width="350" height="390" rx="8" fill="none" stroke="#888780" stroke-width="0.5" stroke-dasharray="4 4"/>
+<text class="th" x="40" y="74">中間層（兩片板子之間）</text>
+<text class="th" x="310" y="74">上層・電源區</text>
+<line x1="125" y1="130" x2="165" y2="130" stroke="#E24B4A" stroke-width="2"/>
+<line x1="125" y1="190" x2="165" y2="190" stroke="#BA7517" stroke-width="2"/>
+<line x1="125" y1="250" x2="165" y2="250" stroke="#888780" stroke-width="2"/>
+<polyline points="245,150 320,150" fill="none" stroke="#E24B4A" stroke-width="3.5"/>
+<polyline points="265,150 265,330 245,330" fill="none" stroke="#E24B4A" stroke-width="2"/>
+<polyline points="245,230 315,230 315,290 330,290" fill="none" stroke="#888780" stroke-width="3.5"/>
+<polyline points="275,230 275,370 245,370" fill="none" stroke="#888780" stroke-width="2"/>
+<line x1="390" y1="150" x2="410" y2="150" stroke="#E24B4A" stroke-width="3.5"/>
+<polyline points="480,150 500,150 500,260" fill="none" stroke="#E24B4A" stroke-width="3.5"/>
+<line x1="330" y1="260" x2="640" y2="260" stroke="#E24B4A" stroke-width="3.5"/>
+<line x1="330" y1="290" x2="640" y2="290" stroke="#888780" stroke-width="3.5"/>
+<line x1="397" y1="260" x2="397" y2="330" stroke="#E24B4A" stroke-width="2"/>
+<line x1="433" y1="290" x2="433" y2="330" stroke="#888780" stroke-width="2"/>
+<line x1="467" y1="260" x2="467" y2="330" stroke="#E24B4A" stroke-width="2"/>
+<line x1="503" y1="290" x2="503" y2="330" stroke="#888780" stroke-width="2"/>
+<line x1="537" y1="260" x2="537" y2="330" stroke="#E24B4A" stroke-width="2" stroke-dasharray="4 3"/>
+<line x1="573" y1="290" x2="573" y2="330" stroke="#888780" stroke-width="2" stroke-dasharray="4 3"/>
+<line x1="607" y1="260" x2="607" y2="330" stroke="#E24B4A" stroke-width="2"/>
+<line x1="633" y1="290" x2="633" y2="330" stroke="#888780" stroke-width="2"/>
+<g class="c-coral"><rect x="45" y="110" width="80" height="160" rx="4"/><text class="th" x="72" y="166" text-anchor="middle">電池盒</text><text class="ts" x="72" y="184" text-anchor="middle">× 2 並聯</text><text class="ts" x="118" y="134" text-anchor="end">+</text><text class="ts" x="118" y="194" text-anchor="end">中點</text><text class="ts" x="118" y="254" text-anchor="end">−</text></g>
+<g class="c-coral"><rect x="165" y="110" width="80" height="160" rx="4"/><text class="th" x="205" y="168" text-anchor="middle">保護板</text><text class="ts" x="205" y="215" text-anchor="middle">2S 20A</text><text class="ts" x="205" y="231" text-anchor="middle">均衡</text><text class="ts" x="172" y="134">8.4V</text><text class="ts" x="172" y="194">4.2V</text><text class="ts" x="172" y="254">0V</text><text class="ts" x="238" y="154" text-anchor="end">⊕</text><text class="ts" x="238" y="234" text-anchor="end">⊖</text></g>
+<g class="c-coral"><rect x="125" y="310" width="120" height="80" rx="4"/><text class="th" x="185" y="345" text-anchor="middle">充電板</text><text class="ts" x="185" y="362" text-anchor="middle">MRB045</text><text class="ts" x="238" y="334" text-anchor="end">BAT</text><text class="ts" x="238" y="374" text-anchor="end">GND</text></g>
+<rect x="119" y="340" width="8" height="20" rx="1" fill="#444441"/>
+<text class="ts" x="113" y="346" text-anchor="end">USB-C</text>
+<text class="ts" x="113" y="362" text-anchor="end">朝外</text>
+<g class="c-coral"><rect x="320" y="138" width="70" height="24" rx="4"/><text class="ts" x="355" y="154" text-anchor="middle">保險絲 5A</text></g>
+<g class="c-coral"><rect x="410" y="125" width="70" height="70" rx="4"/><text class="th" x="445" y="141" text-anchor="middle">KCD1</text><text class="ts" x="418" y="154">進</text><text class="ts" x="472" y="154" text-anchor="end">中間</text><text class="ts" x="445" y="172" text-anchor="middle">兩段切換</text><text class="ts" x="445" y="190" text-anchor="middle">第 3 腳空著</text></g>
+<text class="ts" x="333" y="279">分配板</text>
+<g class="c-coral"><rect x="385" y="330" width="60" height="50" rx="4"/><text class="ts" x="415" y="352" text-anchor="middle">降壓 A</text><text class="ts" x="415" y="368" text-anchor="middle">MP1584</text></g>
+<g class="c-coral"><rect x="455" y="330" width="60" height="50" rx="4"/><text class="ts" x="485" y="352" text-anchor="middle">降壓 B</text><text class="ts" x="485" y="368" text-anchor="middle">MP1584</text></g>
+<g class="c-coral"><rect x="525" y="330" width="60" height="50" rx="4" stroke-dasharray="4 3"/><text class="ts" x="555" y="352" text-anchor="middle">驅動板 ×2</text><text class="ts" x="555" y="368" text-anchor="middle">階段三</text></g>
+<g class="c-coral"><rect x="595" y="330" width="50" height="50" rx="4"/><text class="ts" x="620" y="352" text-anchor="middle">分壓</text><text class="ts" x="620" y="368" text-anchor="middle">30k/10k</text></g>
+<line x1="415" y1="380" x2="415" y2="398" stroke="#888780" stroke-width="1" marker-end="url(#arrow)"/>
+<line x1="485" y1="380" x2="485" y2="398" stroke="#888780" stroke-width="1" marker-end="url(#arrow)"/>
+<line x1="620" y1="380" x2="620" y2="398" stroke="#888780" stroke-width="1" marker-end="url(#arrow)"/>
+<text class="ts" x="415" y="414" text-anchor="middle">5V 輸出</text>
+<text class="ts" x="415" y="428" text-anchor="middle">燈光</text>
+<text class="ts" x="485" y="414" text-anchor="middle">5V 輸出</text>
+<text class="ts" x="485" y="428" text-anchor="middle">ESP32・音頻</text>
+<text class="ts" x="620" y="414" text-anchor="middle">→ ESP32</text>
+<text class="ts" x="620" y="428" text-anchor="middle">GPIO34</text>
+<circle cx="265" cy="150" r="3.5" fill="#E24B4A"/>
+<circle cx="275" cy="230" r="3.5" fill="#888780"/>
+<circle cx="315" cy="230" r="3.5" fill="#888780"/>
+<circle cx="500" cy="260" r="3.5" fill="#E24B4A"/>
+<circle cx="397" cy="260" r="3.5" fill="#E24B4A"/>
+<circle cx="467" cy="260" r="3.5" fill="#E24B4A"/>
+<circle cx="537" cy="260" r="3.5" fill="#E24B4A"/>
+<circle cx="607" cy="260" r="3.5" fill="#E24B4A"/>
+<circle cx="433" cy="290" r="3.5" fill="#888780"/>
+<circle cx="503" cy="290" r="3.5" fill="#888780"/>
+<circle cx="573" cy="290" r="3.5" fill="#888780"/>
+<circle cx="633" cy="290" r="3.5" fill="#888780"/>
+<line x1="40" y1="452" x2="70" y2="452" stroke="#E24B4A" stroke-width="2"/>
+<text class="ts" x="78" y="456">正極（+）</text>
+<line x1="150" y1="452" x2="180" y2="452" stroke="#888780" stroke-width="2"/>
+<text class="ts" x="188" y="456">GND（−）</text>
+<line x1="260" y1="452" x2="290" y2="452" stroke="#BA7517" stroke-width="2"/>
+<text class="ts" x="298" y="456">中點線</text>
+<line x1="360" y1="452" x2="390" y2="452" stroke="#E24B4A" stroke-width="3.5"/>
+<text class="ts" x="398" y="456">主電源線 24AWG×2</text>
+<line x1="530" y1="452" x2="560" y2="452" stroke="#E24B4A" stroke-width="2" stroke-dasharray="4 3"/>
+<text class="ts" x="568" y="456">之後再接</text>
+<circle cx="55" cy="474" r="3.5" fill="#888780"/>
+<text class="ts" x="68" y="478">圓點 = 焊在一起；線交叉但沒有圓點 = 沒有相連</text>
+</svg>
