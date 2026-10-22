@@ -19,7 +19,6 @@ android/key.properties
 *.dart.js.deps
 *.dart.js.map
 *.info.json
-pubspec.lock
 
 # IntelliJ / Android Studio
 *.iml
