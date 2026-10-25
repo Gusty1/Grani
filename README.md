@@ -8,7 +8,7 @@
 |------|------|
 | 硬體（電源、馬達、燈條、音頻） | ✅ 組裝完成，驗收通過（2026-10-21） |
 | ESP32 韌體 | ✅ 完成，可用手機瀏覽器遙控 |
-| Flutter APP | ⬜ 下一步 |
+| Flutter APP | ✅ 完成（2026-10-25 定為最終版）；戶外實測等天氣好再做 |
 
 ## 技術棧
 
@@ -39,12 +39,18 @@ Grani/
 ├── firmware/                        ← ESP32 韌體（PlatformIO 專案）
 │   ├── src/
 │   │   ├── main.cpp                 ← 正式韌體：熱點、WebSocket 控制、馬達、電量、燈條
-│   │   └── control_page.h           ← 簡易手機遙控頁（APP 完成前使用）
+│   │   └── control_page.h           ← 備用手機遙控頁（瀏覽器開，不用裝 APP）
 │   ├── bench/
 │   │   └── step6_7_test.cpp         ← 逐顆馬達測試程式（不會被編譯，診斷時暫時換上）
 │   └── platformio.ini               ← 板型、函式庫（FastLED 固定 3.7.8）
 │
-├── app/                             ← Flutter 手機 APP（僅 Android，尚未建立）
+├── app/                             ← Flutter 手機 APP（僅 Android、直式）
+│   ├── lib/
+│   │   ├── models/                  ← 協定格式（搖桿換算、指令、狀態解析）
+│   │   ├── services/                ← 連線與心跳、音樂播放、設定儲存、綁定 Wi-Fi
+│   │   ├── screens/                 ← 主畫面（單頁）
+│   │   └── widgets/                 ← 狀態列、駕駛區、燈光區、音樂區
+│   └── test/                        ← 單元測試
 │
 ├── plan/
 │   ├── esp32_plan.md                ← 設計規格：零件、電源、底盤與控制邏輯、腳位、韌體設定、進度
