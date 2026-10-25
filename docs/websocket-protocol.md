@@ -1,7 +1,7 @@
 # WebSocket 通訊協定
 
-**版本：** 2.2
-**最後更新：** 2026-10-20
+**版本：** 2.3
+**最後更新：** 2026-10-21
 **對應計劃：** [esp32_plan.md](../plan/esp32_plan.md)、[app_plan.md](../plan/app_plan.md)
 
 本文件定義 Flutter APP 與 ESP32 之間的 WebSocket 通訊格式。
@@ -10,6 +10,7 @@
 > **v2.0 變更：** 移動指令改為 `vy` / `w`（坦克式轉向）；新增 `stop` 立即停車指令；`status` 新增 `voltage`、`alert`，移除 `odometer`；燈條亮度不再鎖 50%（改由韌體總功率限制）；電量對照改為 6.4V = 0%。
 > **v2.1 變更：** 取消車頭 / 車尾燈，移除 `headlight` / `taillight` 指令。
 > **v2.2 變更：** 檔位改為推到底 35% / 50% / 70%、最低 35%（訊息格式不變）；熱點名稱定為 `Grani`；`underglow` 新增選填欄位 `rainbow`（彩色模式）。
+> **v2.3 變更：** `underglow` 新增效果 `"flow"`（流動）；彩色 + `solid` 改為整條同一色、慢慢換色（彩虹流動改由彩色 + `flow` 呈現）。
 
 ---
 
@@ -83,9 +84,9 @@ APP 的緊急停止按鈕使用。ESP32 立即將所有馬達 PWM 歸零，**不
 |------|------|------|
 | r, g, b | int [0, 255] | RGB 顏色值 |
 | brightness | int [0, 255] | 亮度；韌體以 LED 總功率限制（1500mA）保護電源，亮色或全白時實際亮度可能低於設定值 |
-| effect | string | `"solid"` 常亮 / `"breathe"` 呼吸 / `"chase"` 跑馬 / `"blink"` 閃爍 |
+| effect | string | `"solid"` 恆亮 / `"breathe"` 呼吸 / `"blink"` 閃爍 / `"chase"` 跑馬燈（一段光帶著尾巴繞圈）/ `"flow"` 流動（亮暗光帶沿車身移動） |
 | speed | int [1, 10] | 效果速度（1 = 最慢，10 = 最快） |
-| rainbow | bool（選填，預設 false） | 彩色模式，忽略 r / g / b：`solid` = 整條彩虹流動（循環）、`breathe` = 邊呼吸邊換色、`blink` = 每閃一次換色、`chase` = 跑馬燈邊跑邊變色 |
+| rainbow | bool（選填，預設 false） | 彩色模式，忽略 r / g / b：`solid` = 整條同一色、慢慢換色；`breathe` = 邊呼吸邊換色；`blink` = 每閃一次換色；`chase` = 跑馬燈邊跑邊變色；`flow` = 彩虹沿車身流動 |
 
 ### 心跳 `ping`
 

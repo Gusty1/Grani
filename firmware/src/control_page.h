@@ -21,8 +21,8 @@ button{width:31%;padding:16px 0;margin:1%;font-size:17px;touch-action:none;-webk
 <h4>燈條</h4>
 <button onclick="glow({r:255,g:0,b:0,rainbow:false})">紅</button><button onclick="glow({r:0,g:255,b:0,rainbow:false})">綠</button><button onclick="glow({r:0,g:0,b:255,rainbow:false})">藍</button>
 <button onclick="glow({r:255,g:255,b:255,rainbow:false})">白</button><button onclick="glow({r:160,g:0,b:255,rainbow:false})">紫</button><button onclick="glow({rainbow:true})">彩色</button>
-<button onclick="glow({effect:'solid'})">常亮</button><button onclick="glow({effect:'breathe'})">呼吸</button><button onclick="glow({effect:'chase'})">跑馬</button>
-<button onclick="glow({effect:'blink'})">閃爍</button><button onclick="glow({r:0,g:0,b:0,rainbow:false})">關</button>
+<button onclick="glow({effect:'solid'})">恆亮</button><button onclick="glow({effect:'breathe'})">呼吸</button><button onclick="glow({effect:'blink'})">閃爍</button>
+<button onclick="glow({effect:'chase'})">跑馬燈</button><button onclick="glow({effect:'flow'})">流動</button><button onclick="glow({r:0,g:0,b:0,rainbow:false})">關</button>
 <script>
 const st=document.getElementById('st');
 let ws,vy=0,w=0,tick=0;

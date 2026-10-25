@@ -73,22 +73,43 @@ constexpr SideSpeeds mixSkidSteer(float vy, float w) {
     return peak > 1.0f ? SideSpeeds{left / peak, right / peak} : SideSpeeds{left, right};
 }
 
-// 側邊速度 −1..1 → PWM duty：非零時從 MIN_DUTY 起跳，推到底 = 該檔上限
-constexpr int toDuty(float speed, int gearMaxDuty) {
-    return absf(speed) < DEADZONE
-               ? 0
-               : (speed > 0 ? 1 : -1) * (MIN_DUTY + static_cast<int>((gearMaxDuty - MIN_DUTY) * absf(speed) + 0.5f));
+// 內側輪算出來的 duty 低於最低速的 90% 才停：差一點點（幾乎直推）還是當直走
+constexpr float INNER_STOP_RATIO = 0.9f;
+
+// 側邊速度 −1..1 → PWM duty；peak = 左右兩側較大的那個（外側輪）
+// - 外側輪：非零時從 MIN_DUTY 起跳，推到底 = 該檔上限
+// - 內側輪：按比例減速；低於 MIN_DUTY 馬達本來就推不動，直接停住讓車子轉彎
+//   （1 檔上限 = 最低速、沒有中間值，斜推時內側輪一定停）
+constexpr int sideDuty(float side, float peak, int gearMaxDuty) {
+    if (peak < DEADZONE || absf(side) < DEADZONE) {
+        return 0;
+    }
+    const float outerDuty = MIN_DUTY + (gearMaxDuty - MIN_DUTY) * peak;
+    const float duty = outerDuty * absf(side) / peak;
+    if (duty < MIN_DUTY * INNER_STOP_RATIO) {
+        return 0;
+    }
+    const int rounded = static_cast<int>(duty + 0.5f) < MIN_DUTY ? MIN_DUTY : static_cast<int>(duty + 0.5f);
+    return side > 0 ? rounded : -rounded;
 }
+
+constexpr SideSpeeds DIAGONAL_PUSH = mixSkidSteer(0.7f, 0.7f);  // 斜推右前方
+constexpr SideSpeeds GENTLE_CURVE = mixSkidSteer(1.0f, 0.3f);   // 往前、稍微右轉
 
 // 編譯時自我檢查：轉向和速度換算寫錯會直接編譯失敗
 static_assert(mixSkidSteer(1, 0).left == 1 && mixSkidSteer(1, 0).right == 1, "前進：左右全速");
 static_assert(mixSkidSteer(0, 1).left > 0 && mixSkidSteer(0, 1).right < 0, "右轉：左輪前進、右輪後退");
 static_assert(mixSkidSteer(0, -1).left < 0 && mixSkidSteer(0, -1).right > 0, "左轉：左輪後退、右輪前進");
 static_assert(mixSkidSteer(1, 1).left == 1 && mixSkidSteer(1, 1).right > 0, "邊走邊轉：不超過全速");
-static_assert(toDuty(0.0f, GEAR_MAX_DUTY[2]) == 0, "放開搖桿 = 停");
-static_assert(toDuty(0.1f, GEAR_MAX_DUTY[2]) >= MIN_DUTY, "輕推就從最低速起跳");
-static_assert(toDuty(1.0f, GEAR_MAX_DUTY[0]) == GEAR_MAX_DUTY[0], "推到底 = 檔位上限");
-static_assert(toDuty(-1.0f, GEAR_MAX_DUTY[2]) == -GEAR_MAX_DUTY[2], "後退推到底");
+static_assert(sideDuty(0.0f, 0.0f, GEAR_MAX_DUTY[2]) == 0, "放開搖桿 = 停");
+static_assert(sideDuty(0.1f, 0.1f, GEAR_MAX_DUTY[2]) >= MIN_DUTY, "輕推就從最低速起跳");
+static_assert(sideDuty(1.0f, 1.0f, GEAR_MAX_DUTY[0]) == GEAR_MAX_DUTY[0], "推到底 = 檔位上限");
+static_assert(sideDuty(-1.0f, 1.0f, GEAR_MAX_DUTY[2]) == -GEAR_MAX_DUTY[2], "後退推到底");
+static_assert(sideDuty(DIAGONAL_PUSH.left, DIAGONAL_PUSH.left, GEAR_MAX_DUTY[0]) == MIN_DUTY, "1 檔斜推：外側輪照常跑");
+static_assert(sideDuty(DIAGONAL_PUSH.right, DIAGONAL_PUSH.left, GEAR_MAX_DUTY[0]) == 0, "1 檔斜推：內側輪停住才轉得了彎");
+static_assert(sideDuty(GENTLE_CURVE.right, GENTLE_CURVE.left, GEAR_MAX_DUTY[2]) > MIN_DUTY &&
+                  sideDuty(GENTLE_CURVE.right, GENTLE_CURVE.left, GEAR_MAX_DUTY[2]) < GEAR_MAX_DUTY[2],
+              "3 檔小彎：內側輪減速但還在轉");
 
 // ---------- 電池 ----------
 
@@ -133,10 +154,13 @@ constexpr uint32_t LED_FRAME_MS = 20;
 constexpr uint8_t SPEED_TO_RATE = 6;      // 效果速度 1–10 → 每分鐘呼吸次數 / 每秒跑馬顆數
 constexpr uint32_t BLINK_BASE_MS = 1000;  // 閃爍：速度 1 = 亮 1 秒、暗 1 秒
 constexpr uint32_t RAINBOW_HUE_MS = 40;   // 彩色：色相每 40ms 前進「速度」格（速度 5 約 2 秒轉一圈）
-constexpr uint8_t RAINBOW_SPREAD = 256 / STRIP_LENGTH;  // 彩虹循環：整條剛好一圈彩虹
+constexpr uint8_t RAINBOW_SPREAD = 256 / STRIP_LENGTH;  // 彩色流動：整條剛好一圈彩虹
 constexpr uint8_t BLINK_HUE_STEP = 48;    // 彩色閃爍：每閃一次換一個顏色
+constexpr uint32_t FLOW_STEP_MS = 20;     // 流動：光帶每 20ms 前進「速度」格
+constexpr uint8_t FLOW_WAVE_SPACING = 16; // 流動：每顆燈相差 16 格 → 一道光帶約 16 顆，整條約 4 道
+constexpr uint8_t FLOW_MIN_LEVEL = 10;    // 流動：光帶之間最暗的亮度（0–255）
 
-enum class Effect { Solid, Breathe, Chase, Blink };
+enum class Effect { Solid, Breathe, Chase, Blink, Flow };
 
 // ---------- 狀態 ----------
 
@@ -191,8 +215,9 @@ void writeMotor(int index, int duty) {
 
 void applyDrive() {
     const int gearMax = GEAR_MAX_DUTY[drive.gear - 1];
-    const int leftDuty = toDuty(drive.left, gearMax);
-    const int rightDuty = toDuty(drive.right, gearMax);
+    const float peak = absf(drive.left) > absf(drive.right) ? absf(drive.left) : absf(drive.right);
+    const int leftDuty = sideDuty(drive.left, peak, gearMax);
+    const int rightDuty = sideDuty(drive.right, peak, gearMax);
     for (int i = 0; i < MOTOR_COUNT; i++) {
         writeMotor(i, MOTORS[i].isLeft ? leftDuty : rightDuty);
     }
@@ -353,6 +378,8 @@ bool parseEffect(const char* name, Effect& effect) {
         effect = Effect::Chase;
     } else if (strcmp(name, "blink") == 0) {
         effect = Effect::Blink;
+    } else if (strcmp(name, "flow") == 0) {
+        effect = Effect::Flow;
     } else {
         return false;
     }
@@ -426,6 +453,21 @@ CRGB effectColor(uint8_t hue) {
     return glow.rainbow ? CRGB(CHSV(hue, 255, 255)) : glow.color;
 }
 
+// 流動：亮暗光帶沿車身移動；彩色時整條彩虹跟著流動
+void renderFlow(uint32_t now, uint8_t hue) {
+    if (glow.rainbow) {
+        fill_rainbow(strip, STRIP_LENGTH, hue, RAINBOW_SPREAD);
+        return;
+    }
+    const uint8_t phase = static_cast<uint8_t>(now / FLOW_STEP_MS * glow.speed);
+    for (int i = 0; i < STRIP_LENGTH; i++) {
+        const uint8_t wave = sin8(static_cast<uint8_t>(i * FLOW_WAVE_SPACING - phase));
+        CRGB pixel = glow.color;
+        pixel.nscale8_video(qadd8(scale8(wave, 255 - FLOW_MIN_LEVEL), FLOW_MIN_LEVEL));
+        strip[i] = pixel;
+    }
+}
+
 void renderUnderglow() {
     static uint32_t lastFrameMs = 0;
     const uint32_t now = millis();
@@ -438,11 +480,7 @@ void renderUnderglow() {
     const uint8_t hue = static_cast<uint8_t>(now / RAINBOW_HUE_MS * glow.speed);
     switch (glow.effect) {
         case Effect::Solid:
-            if (glow.rainbow) {
-                fill_rainbow(strip, STRIP_LENGTH, hue, RAINBOW_SPREAD);  // 彩虹循環
-            } else {
-                fill_solid(strip, STRIP_LENGTH, glow.color);
-            }
+            fill_solid(strip, STRIP_LENGTH, effectColor(hue));  // 彩色：整條同一色、慢慢換色
             break;
         case Effect::Breathe: {
             CRGB dimmed = effectColor(hue);
@@ -460,6 +498,9 @@ void renderUnderglow() {
             fill_solid(strip, STRIP_LENGTH, phase % 2 == 0 ? onColor : CRGB(CRGB::Black));
             break;
         }
+        case Effect::Flow:
+            renderFlow(now, hue);
+            break;
     }
     FastLED.setBrightness(glow.brightness);
     FastLED.show();
