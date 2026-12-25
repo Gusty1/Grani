@@ -51,7 +51,7 @@ Grani/
 
 **Hardware, firmware and the Flutter app are complete; the app was declared final on 2026-10-25. Outdoor (park) testing is pending until the weather allows.**
 
-**App** (`app/`, Flutter 3.44, Android-only, portrait, package `com.gray.grani`):
+**App** (`app/`, Flutter 3.50.4, Android-only, portrait, package `com.gray.grani`):
 - **Layout**: a single page, laid out top to bottom:
   - The status bar is fixed at the top.
   - A scrolling middle holds the light panel and the music panel.
@@ -221,9 +221,11 @@ Hit during bring-up.
 - **First APK build (2026-10-21)**: `flutter build apk --debug` took ~30 min the first time (Gradle 9.1 download); later builds are much faster. Run it in the background.
   - It builds even though `flutter doctor` reports "Android license status unknown".
   - Gradle warns that `photo_manager` still applies the Kotlin Gradle Plugin, and a future Flutter will refuse to build it. If that happens, upgrade photo_manager or swap the music scanner.
+  - Still true for photo_manager 3.12.0, the latest on 2026-12-25. Since Flutter 3.47 `flutter analyze` also reports `material.dart` as deprecated in favour of `package:material_ui` (info only, not migrated).
 - **Release APK opens to a white screen (2026-10-23)**: debug worked, but release stayed on the white launch background.
   - Cause: `shared_preferences_android` 2.5.1 calls Kotlin through JNI (Pigeon JNI) but shipped no R8 keep rules. R8 removed `SharedPreferencesApiRegistrar.getAll`, so `SettingsStore.load()` threw `NoSuchMethodError` before `runApp`. Debug builds skip R8, so they were fine.
   - Fix: upgrade to 2.5.2, which adds consumer R8 rules (locked in `pubspec.lock`).
+  - 2.5.5 dropped those rules again and relies on `jni` ≥ 1.1.1. Checked 2026-12-25 on Flutter 3.50.4: the release APK keeps `getAll` and starts normally.
   - Diagnose: `adb logcat -v brief --pid=$(adb shell pidof com.gray.grani)` shows the `Unhandled Exception`. `adb` is at `~/AppData/Local/Android/Sdk/platform-tools/adb`.
   - After any plugin upgrade, test a release build on the phone; more plugins (e.g. `path_provider_android`) are moving to JNI.
 - **LED strip leads**: 3-wire connector is red = 5V, green = DIN, white = GND (verify silkscreen); the extra 2-wire pair is power injection — insulate each bare end separately if unused. Connect at the DIN (arrow start) end.
