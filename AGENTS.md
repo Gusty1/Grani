@@ -49,7 +49,14 @@ Grani/
 
 ## Current Progress
 
-**Hardware, firmware and the Flutter app are complete; the app was declared final on 2026-10-25. Outdoor (park) testing is pending until the weather allows.**
+**The project is finished (closed by the user on 2026-12-25): hardware, firmware, app and the outdoor (park) test are all done.**
+
+Park test results (user's own, in `README.md` 「戶外公園測試」, written up 2026-12-01):
+- Control range is about 60–70m.
+- Asphalt, sidewalks and gentle slopes are fine. Gear 3 is only about walking speed.
+- Tank turns often slip and spin in place; the user suspects uneven weight on the wheels.
+- A full charge lasts a long time with music and lights on. The motors get hot after long driving.
+- Motor noise drowns out the music even at full volume.
 
 **App** (`app/`, Flutter 3.50.4, Android-only, portrait, package `com.gray.grani`):
 - **Layout**: a single page, laid out top to bottom:
@@ -72,7 +79,7 @@ Grani/
 | 4 ESP32 firmware | Done 2026-10-21: flashed; every acceptance test in `plan/實作步驟.md` step 8 passed |
 | 5 Audio | Done: BT → PAM8403 on buck B; no noticeable hum on battery |
 | 6 Flutter app | Done 2026-10-25 (declared final). Phone-tested indoors 2026-10-22, then the layout, light collapse, music seek and song-list sheet changed and the firmware got inner-wheel turning. Release white screen fixed 2026-10-23. `flutter analyze` clean, 9 unit tests pass. Spec: `plan/app_plan.md` v0.9 |
-| 7 Integration testing | Pending: outdoor (park) test of Wi-Fi range, turning and battery life |
+| 7 Integration testing | Done: park test of range, turning and battery life (results above) |
 
 Measured on the car (2026-10-20/21):
 - FR and RR spin backwards, so `invert` is set for them.
