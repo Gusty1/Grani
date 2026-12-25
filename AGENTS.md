@@ -221,7 +221,13 @@ Hit during bring-up.
 - **First APK build (2026-10-21)**: `flutter build apk --debug` took ~30 min the first time (Gradle 9.1 download); later builds are much faster. Run it in the background.
   - It builds even though `flutter doctor` reports "Android license status unknown".
   - Gradle warns that `photo_manager` still applies the Kotlin Gradle Plugin, and a future Flutter will refuse to build it. If that happens, upgrade photo_manager or swap the music scanner.
-  - Still true for photo_manager 3.12.0, the latest on 2026-12-25. Since Flutter 3.47 `flutter analyze` also reports `material.dart` as deprecated in favour of `package:material_ui` (info only, not migrated).
+  - Still true for photo_manager 3.12.0, the latest on 2026-12-25.
+- **`material.dart` deprecated (2026-12-25)**: since Flutter 3.47 it is replaced by `package:material_ui`. Android Studio showed this as "issues that can be fixed by running `dart fix`". The app is migrated; new files import `package:material_ui/material_ui.dart`.
+- **Keep AGP at 9.4.x on Flutter 3.50.4**: 9.4 is the newest AGP this Flutter supports. Decline Android Studio's AGP upgrade prompt (on 2026-12-25 the project was found bumped to 9.5.3 and was reverted to 9.4.1).
+- **Android Studio can't run the app (2026-12-25, fixed)**: two causes found in `idea.log` and `.idea`.
+  - `app/android` was opened instead of `app`. That window is a plain Gradle project with no Flutter run button. Always open `app/`.
+  - In `app/`, the Dart SDK pointed to the standalone scoop Dart (`scoop/apps/dart/current`), not the one inside Flutter. The plugin finds Flutter through the Dart SDK path, so it shut down its device daemon.
+  - Fix: Settings → Languages & Frameworks → Flutter → SDK path `C:\Users\Gusty\scoop\apps\flutter\current`.
 - **Release APK opens to a white screen (2026-10-23)**: debug worked, but release stayed on the white launch background.
   - Cause: `shared_preferences_android` 2.5.1 calls Kotlin through JNI (Pigeon JNI) but shipped no R8 keep rules. R8 removed `SharedPreferencesApiRegistrar.getAll`, so `SettingsStore.load()` threw `NoSuchMethodError` before `runApp`. Debug builds skip R8, so they were fine.
   - Fix: upgrade to 2.5.2, which adds consumer R8 rules (locked in `pubspec.lock`).
